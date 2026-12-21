@@ -1,0 +1,34 @@
+// 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+"use client";
+
+import DecisionPanel from "@/components/DecisionPanel/DecisionPanel";
+import Feed from "@/components/Feed/Feed";
+import FlowChart from "@/components/FlowChart/FlowChart";
+import Header from "@/components/Header/Header";
+import StatsRow from "@/components/StatsRow/StatsRow";
+import { useFeed } from "@/lib/useFeed";
+import styles from "./page.module.css";
+
+const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3000"; // the bot's own server (src/server.ts)
+
+export default function Page() {
+  const feed = useFeed(API_URL);
+
+  return (
+    <div className="card">
+      <Header meta={feed.meta} latest={feed.latest} connection={feed.connection} />
+      <StatsRow latest={feed.latest} avgLatencyMs={feed.avgLatencyMs} meta={feed.meta} />
+      <div className={styles.main}>
+        <div className={styles.left}>
+          <div className={styles.chartWrap}>
+            <FlowChart events={feed.events} latest={feed.latest} />
+          </div>
+        </div>
+        <div className={styles.right}>
+          <DecisionPanel latest={feed.latest} />
+          <Feed events={feed.events} />
+        </div>
+      </div>
+    </div>
+  );
+}

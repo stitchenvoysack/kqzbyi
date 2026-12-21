@@ -1,0 +1,11 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+node_modules
+.env
+data/
+__pycache__/
+# fine-tuned checkpoint downloaded from Kaggle, and the notebook's scratch dir when run locally
+laya-trader/
+laya-trader.zip
+notebooks/work/
+# local Claude Code state
+.claude/
